@@ -4,127 +4,194 @@
    ========================================================== */
 
 :root {
-    --color-bg: #f6f3ee;
-    --color-text: #72e4e1;
-    --color-muted: #6b7280;
-    --color-primary: #174a96;
-    --color-primary-dark: #20094e;
-    --color-accent: #e07a3f;
-    --color-header: #6a61e1;
-    --transition: 0.25s ease;
+  --color-bg: #f6f3ee;
+  --color-text: #1f2933;
+  --color-muted: #6b7280;
+  --color-primary: #1d4e89;
+  --color-primary-dark: #143a68;
+  --color-accent: #e07a3f;
+  --color-header: #12263f;
+  --transition: 0.25s ease;
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* ---------- Page : contenu centré horizontalement et verticalement ---------- */
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    /* centre vertical */
-    align-items: center;
-    /* centre horizontal */
-    gap: 2.5rem;
-    padding: 2rem 1rem;
-    text-align: center;
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    line-height: 1.6;
-    color: var(--color-text);
-    background: linear-gradient(135deg, var(--color-header), var(--color-primary));
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centre vertical */
+  align-items: center; /* centre horizontal */
+  gap: 2.5rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    Roboto,
+    Arial,
+    sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: linear-gradient(
+    135deg,
+    var(--color-header),
+    var(--color-primary)
+  );
 }
 
 /* ---------- En-tête ---------- */
 header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.75rem;
-    color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  color: #fff;
 }
 
 h1 {
-    margin: 0;
-    font-size: clamp(2rem, 7vw, 4rem);
-    letter-spacing: 0.08em;
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 4rem);
+  letter-spacing: 0.08em;
 }
 
 /* ---------- Barre de navigation ---------- */
 nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 nav a {
-    display: inline-block;
-    padding: 0.6rem 1.4rem;
-    color: #fff;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 999px;
-    transition: background var(--transition), color var(--transition),
-        transform var(--transition);
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
 nav a:hover,
 nav a:focus-visible {
-    background: #fff;
-    color: var(--color-header);
-    transform: translateY(-2px);
+  background: #fff;
+  color: var(--color-header);
+  transform: translateY(-2px);
 }
 
 nav a:focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* ---------- Texte d'accroche ---------- */
 main {
-    max-width: 600px;
-    color: #fff;
+  max-width: 600px;
+  color: #fff;
 }
 
 main h2 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.4rem, 4vw, 2rem);
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 4vw, 2rem);
 }
 
 main p {
-    margin: 0;
-    font-size: 1.05rem;
-    opacity: 0.9;
+  margin: 0;
+  font-size: 1.05rem;
+  opacity: 0.9;
+}
+
+/* ---------- Halo de lumière qui suit la souris ---------- */
+.halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(103, 253, 243, 0.4),
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* laisse passer les clics et le survol */
+  z-index: 9999;
+}
+
+/* Halo éteint (classe ajoutée par le JavaScript) */
+.halo--eteint {
+  display: none;
+}
+
+/* ---------- Bouton ampoule (allumer / éteindre le halo) ---------- */
+#btn-halo {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    opacity var(--transition);
+}
+
+#btn-halo:hover,
+#btn-halo:focus-visible {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+#btn-halo:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Ampoule "éteinte" : grisée */
+.btn-halo--eteint {
+  opacity: 0.55;
+  filter: grayscale(1);
 }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 600px) {
-    body {
-        gap: 2rem;
-    }
+  body {
+    gap: 2rem;
+  }
 
-    nav ul {
-        flex-direction: column;
-        align-items: center;
-    }
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
 
-    nav a {
-        min-width: 180px;
-    }
+  nav a {
+    min-width: 180px;
+  }
 }
 
 /* ---------- Accessibilité ---------- */
 @media (prefers-reduced-motion: reduce) {
-    * {
-        transition: none;
-    }
+  * {
+    transition: none;
+  }
 }
